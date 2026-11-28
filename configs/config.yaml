@@ -1,0 +1,60 @@
+# ROSE-MARL configuration.
+# Values under "environment" are used by Phase 1.
+# Later sections are placeholders for Phases 4-10. They are not results.
+
+seed: 42
+
+environment:
+  grid_size: 15
+  n_agents: 3
+  n_targets: 3
+  n_obstacles: 20
+  max_steps: 100
+  # Chebyshev visibility radius. Radius 3 produces a 7 x 7 local window.
+  # Stochastic observation dropout (0/20/40/60%) is Phase 2.
+  visibility_radius: 3
+  rewards:
+    # Granted to the agent that steps onto an incomplete target.
+    target_reached: 100.0
+    # Added once per cell of Manhattan progress toward the nearest
+    # still-open target. Moving farther applies the same weight with
+    # the opposite sign, so pacing back and forth cancels out.
+    progress_per_cell: 5.0
+    obstacle_collision: -20.0
+    agent_collision: -15.0
+    # Charged every step, including successful ones, so shorter
+    # solutions are preferred.
+    timestep: -1.0
+    # Added to every agent when the last target is completed.
+    team_completion: 50.0
+
+mappo:
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_eps: 0.2
+  entropy_coef: 0.01
+  entropy_coef_final: 0.001
+  value_coef: 0.5
+  epochs: 4
+  rollout_length: 256
+  updates: 60
+  minibatch_size: 256
+  hidden_size: 128
+  reward_scale: 0.1
+
+experiment:
+  observation_loss_levels: [0.0, 0.2, 0.4, 0.6]
+  train_seeds: [0, 1, 2]
+  mappo_seeds: [10, 11, 12]
+  eval_seeds: [100, 101, 102]
+  episodes_per_eval_seed: 3
+  estimator_episodes: 6
+  sequence_horizon: 16
+  max_episode_steps: 80
+  latent_dim: 16
+
+estimation:
+  gru:
+    hidden_size: 64
+    latent_dim: 16

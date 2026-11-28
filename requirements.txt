@@ -1,0 +1,13 @@
+# ROSE-MARL dependencies.
+# Phase 1 runs on numpy, PyYAML, matplotlib and pytest.
+# Later phases use PyTorch, scikit-learn, pandas and Streamlit.
+# Versions are minimums so a CPU-only Windows install can resolve wheels.
+
+numpy>=2.0
+PyYAML>=6.0
+matplotlib>=3.8
+pytest>=8.0
+pandas>=2.2
+scikit-learn>=1.5
+torch>=2.5
+streamlit>=1.40
